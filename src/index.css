@@ -27,7 +27,353 @@
     --color-yellow2: #FFE5AE;
     --color-yellow3: #DB9807;
     --color-grayT: #989898;
+}
 
+html {
+  scroll-behavior: smooth;
+}
 
+body {
+  font-family: var(--font-Quicksand);
+}
 
+@keyframes droplet-morph-right {
+  0% {
+    transform: scaleX(1) scaleY(1);
+    border-radius: 9999px;
+  }
+  32% {
+    transform: scaleX(1.18) scaleY(0.76);
+    border-radius: 70% 35% 35% 70% / 50% 50% 50% 50%;
+  }
+  68% {
+    transform: scaleX(0.95) scaleY(1.06);
+    border-radius: 9999px;
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    border-radius: 9999px;
+  }
+}
+
+@keyframes droplet-morph-left {
+  0% {
+    transform: scaleX(1) scaleY(1);
+    border-radius: 9999px;
+  }
+  32% {
+    transform: scaleX(1.18) scaleY(0.76);
+    border-radius: 35% 70% 70% 35% / 50% 50% 50% 50%;
+  }
+  68% {
+    transform: scaleX(0.95) scaleY(1.06);
+    border-radius: 9999px;
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    border-radius: 9999px;
+  }
+}
+
+.animate-droplet-right {
+  animation: droplet-morph-right 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-droplet-left {
+  animation: droplet-morph-left 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes carousel-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes carousel-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes carousel-out-left {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes carousel-out-right {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0) scale(0.985);
+  }
+}
+
+.animate-carousel-in-right {
+  animation: carousel-in-right 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-carousel-in-left {
+  animation: carousel-in-left 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-carousel-out-left {
+  animation: carousel-out-left 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-carousel-out-right {
+  animation: carousel-out-right 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes image-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-image-pop {
+  animation: image-pop-in 480ms cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+}
+
+@keyframes space-float-a {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  33% {
+    transform: translate3d(10px, -14px, 0);
+  }
+  66% {
+    transform: translate3d(-8px, 10px, 0);
+  }
+}
+
+@keyframes space-float-b {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  33% {
+    transform: translate3d(-12px, 12px, 0);
+  }
+  66% {
+    transform: translate3d(9px, -10px, 0);
+  }
+}
+
+@keyframes space-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes space-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-space-float-a {
+  animation: space-float-a 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-space-float-b {
+  animation: space-float-b 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-space-spin-cw {
+  animation: space-spin-cw 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-space-spin-ccw {
+  animation: space-spin-ccw 32s linear infinite;
+  will-change: transform;
+}
+
+@keyframes carousel-progress {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes bird-peck-a {
+  0%, 42%, 100% {
+    transform: rotate(0deg);
+  }
+  49% {
+    transform: rotate(32deg);
+  }
+  56% {
+    transform: rotate(6deg);
+  }
+  63% {
+    transform: rotate(34deg);
+  }
+  72% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes bird-peck-b {
+  0%, 24%, 100% {
+    transform: rotate(0deg);
+  }
+  31% {
+    transform: rotate(30deg);
+  }
+  38% {
+    transform: rotate(8deg);
+  }
+  45% {
+    transform: rotate(33deg);
+  }
+  54% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wing-front-flap {
+  0% {
+    transform: rotate(-18deg) scaleY(1.18);
+  }
+  50% {
+    transform: rotate(62deg) scaleY(0.72);
+  }
+  100% {
+    transform: rotate(-18deg) scaleY(1.18);
+  }
+}
+
+@keyframes wing-back-flap {
+  0% {
+    transform: rotate(-28deg) scaleY(1.08);
+  }
+  50% {
+    transform: rotate(48deg) scaleY(0.68);
+  }
+  100% {
+    transform: rotate(-28deg) scaleY(1.08);
+  }
+}
+
+@keyframes bird-flight-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-14deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+}
+
+@keyframes bird-takeoff-right {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 1;
+  }
+  12% {
+    transform: translate3d(14px, -22px, 0) scale(1.02);
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(85px, -78px, 0) scale(0.95);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(195px, -150px, 0) scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(310px, -240px, 0) scale(0.55);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-takeoff-left {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(0.92);
+    opacity: 1;
+  }
+  14% {
+    transform: translate3d(-16px, -26px, 0) scale(0.95);
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(-95px, -88px, 0) scale(0.88);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(-205px, -165px, 0) scale(0.74);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(-320px, -255px, 0) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.animate-bird-peck-a {
+  animation: bird-peck-a 3.6s ease-in-out infinite;
+}
+
+.animate-bird-peck-b {
+  animation: bird-peck-b 4.3s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+.animate-wing-front {
+  animation: wing-front-flap 210ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-wing-back {
+  animation: wing-back-flap 210ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: -35ms;
+}
+
+.animate-bird-flight-bob {
+  animation: bird-flight-bob 210ms ease-in-out infinite;
+}
+
+.animate-bird-takeoff-right {
+  animation: bird-takeoff-right 1350ms cubic-bezier(0.22, 0.72, 0.32, 1) forwards;
+}
+
+.animate-bird-takeoff-left {
+  animation: bird-takeoff-left 1450ms cubic-bezier(0.22, 0.72, 0.32, 1) 110ms forwards;
 }
